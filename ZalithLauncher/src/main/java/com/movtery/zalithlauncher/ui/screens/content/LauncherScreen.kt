@@ -19,6 +19,13 @@
 package com.movtery.zalithlauncher.ui.screens.content
 
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -122,8 +129,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
 private const val TAG = "LauncherScreen"
-private const val ContentWeight = 7f
-private const val ActionMenuWeight = 3f
+private const val ContentWeight = 6.2f
+private const val ActionMenuWeight = 3.8f
 
 /**
  * 操作菜单停泊槽位与屏幕边缘的间距
@@ -557,7 +564,7 @@ private fun PetModelContent(
         lightAzimuth = lightAzimuth,
         animation = PetAnimation.Idle,
         tapReaction = PetTapReaction.Interact,
-        dragYaw = false
+        dragYaw = true
     )
 }
 
