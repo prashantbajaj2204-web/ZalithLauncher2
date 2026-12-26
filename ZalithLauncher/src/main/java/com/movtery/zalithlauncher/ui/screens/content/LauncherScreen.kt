@@ -597,7 +597,7 @@ private fun ActionMenuContent(
     ) {
         val (versionLayout, petModel) = createRefs()
 
-        PetModelContent(
+        Box(
             modifier = Modifier
                 .fillMaxWidth()
                 .constrainAs(petModel) {
@@ -606,9 +606,54 @@ private fun ActionMenuContent(
                     top.linkTo(parent.top)
                     bottom.linkTo(anchor = versionLayout.top)
                     height = Dimension.fillToConstraints
-                },
-            dockedSide = dockedSide,
-        )
+                }
+                .padding(bottom = 8.dp)
+                .clip(RoundedCornerShape(24.dp))
+                .background(
+                    Brush.radialGradient(
+                        colors = listOf(
+                            Color(0x668B5CF6),
+                            Color(0x33EC4899),
+                            Color(0xCC0B0818),
+                        )
+                    )
+                )
+                .border(
+                    width = 1.dp,
+                    brush = Brush.verticalGradient(
+                        colors = listOf(Color(0x88EC4899), Color(0x6606B6D4))
+                    ),
+                    shape = RoundedCornerShape(24.dp)
+                ),
+            contentAlignment = Alignment.Center
+        ) {
+            // Glowing neon ring pedestal beneath character feet
+            Box(
+                modifier = Modifier
+                    .align(Alignment.BottomCenter)
+                    .padding(bottom = 14.dp)
+                    .width(120.dp)
+                    .height(22.dp)
+                    .clip(CircleShape)
+                    .background(
+                        Brush.horizontalGradient(
+                            colors = listOf(Color(0x55EC4899), Color(0x558B5CF6), Color(0x5506B6D4))
+                        )
+                    )
+                    .border(
+                        width = 1.5.dp,
+                        brush = Brush.horizontalGradient(
+                            colors = listOf(Color(0xFFEC4899), Color(0xFF06B6D4))
+                        ),
+                        shape = CircleShape
+                    )
+            )
+
+            PetModelContent(
+                modifier = Modifier.fillMaxSize(),
+                dockedSide = dockedSide,
+            )
+        }
 
         Column(
             modifier = Modifier
