@@ -501,18 +501,27 @@ private fun VersionsContent(
                 }
             }
 
-            // 启动游戏按钮
-            ScalingIconButton(
-                modifier = Modifier.padding(end = 8.dp),
-                onClick = {
-                    onLaunchGame(null)
-                }
-            ) {
-                Icon(
-                    painter = painterResource(R.drawable.ic_play_arrow_filled),
-                    contentDescription = stringResource(R.string.main_launch_game),
-                )
-            }
+         // VexLaunch neon play button
+         Box(
+             modifier = Modifier
+                 .padding(end = 8.dp)
+                 .clip(RoundedCornerShape(14.dp))
+                 .background(
+                     Brush.horizontalGradient(
+                         colors = listOf(Color(0xFFEC4899), Color(0xFF8B5CF6), Color(0xFF06B6D4))
+                     )
+                 )
+                 .clickable { onLaunchGame(null) }
+                 .padding(horizontal = 12.dp, vertical = 10.dp),
+             contentAlignment = Alignment.Center
+         ) {
+             Icon(
+                 painter = painterResource(R.drawable.ic_play_arrow_filled),
+                 contentDescription = stringResource(R.string.main_launch_game),
+                 tint = Color.White,
+             )
+         }
+
         }
     }
 }
